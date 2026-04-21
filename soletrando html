@@ -1,0 +1,135 @@
+# 📊 Painel do Professor — Soletrando Fácil Pro
+
+Agora vamos adicionar um **painel de professor** ao app para acompanhar desempenho dos alunos.
+(Sem servidor — tudo local, simples e funcional)
+
+---
+
+## 🎯 O que o painel terá
+
+- Ver pontuação do aluno
+- Histórico de acertos/erros
+- Resetar progresso
+- Estatísticas básicas
+
+---
+
+## 🌐 Atualização no index.html
+
+### 1. Adicione botão do professor
+
+```html
+<button onclick="abrirPainel()" class="mt-4 text-sm underline">Área do Professor</button>
+```
+
+---
+
+### 2. Crie o painel (modal)
+
+```html
+<div id="painel" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#000000aa;">
+  <div style="background:white; padding:20px; margin:50px auto; width:90%; max-width:400px; border-radius:10px;">
+
+    <h2>📊 Painel do Professor</h2>
+
+    <p>Pontos: <span id="pontosPainel"></span></p>
+    <p>Acertos: <span id="acertos"></span></p>
+    <p>Erros: <span id="erros"></span></p>
+
+    <button onclick="resetarDados()">Resetar</button>
+    <button onclick="fecharPainel()">Fechar</button>
+
+  </div>
+</div>
+```
+
+---
+
+### 3. Lógica JavaScript
+
+```javascript
+let acertos = parseInt(localStorage.getItem("acertos")) || 0;
+let erros = parseInt(localStorage.getItem("erros")) || 0;
+
+function salvarDados() {
+  localStorage.setItem("pontos", pontos);
+  localStorage.setItem("acertos", acertos);
+  localStorage.setItem("erros", erros);
+}
+
+function abrirPainel() {
+  document.getElementById("painel").style.display = "block";
+  document.getElementById("pontosPainel").textContent = pontos;
+  document.getElementById("acertos").textContent = acertos;
+  document.getElementById("erros").textContent = erros;
+}
+
+function fecharPainel() {
+  document.getElementById("painel").style.display = "none";
+}
+
+function resetarDados() {
+  pontos = 0;
+  acertos = 0;
+  erros = 0;
+  salvarDados();
+  location.reload();
+}
+```
+
+---
+
+### 4. Atualizar verificação
+
+Substitua sua função verificar por:
+
+```javascript
+function verificar() {
+  const resposta = document.getElementById("resposta").value.toLowerCase();
+
+  if (resposta === palavraAtual) {
+    pontos += 10;
+    acertos++;
+    salvarDados();
+
+    if(window.Android) Android.acertou();
+
+    alert("✅ Acertou!");
+    novaPalavra();
+  } else {
+    erros++;
+    salvarDados();
+
+    if(window.Android) Android.errou();
+
+    alert("❌ Errou!");
+  }
+}
+```
+
+---
+
+## 🧠 Resultado
+
+O professor consegue:
+- Acompanhar desempenho
+- Ver evolução do aluno
+- Resetar atividade
+
+Tudo offline, direto no celular.
+
+---
+
+## 🚀 Próximo nível (profissional)
+
+Se quiser evoluir ainda mais:
+
+- Login de alunos
+- Vários alunos (turma)
+- Ranking
+- Dados online (Firebase)
+- Painel web para professores
+
+---
+
+Se quiser, posso transformar isso em um sistema com **login + banco de dados real**, nível aplicativo escolar mesmo.
